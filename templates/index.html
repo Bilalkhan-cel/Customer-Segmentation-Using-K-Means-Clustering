@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Customer segmentation with K-Means</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/fonts.css">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+<canvas id="lights" aria-hidden="true"></canvas>
+<canvas id="sea" role="img" aria-label="5,838 glowing points, one for each customer, floating in three dimensions and sorted into four groups by K-Means"></canvas>
+<div id="names" aria-hidden="true"></div>
+<nav class="jump" aria-label="Sections">
+  <a href="#customers">Customers</a><a href="#sorting">Sorting</a><a href="#champions">Groups</a><a href="#money">Money</a><a href="#try">Try it</a><a href="#models">Models</a>
+</nav>
+
+<main>
+  <section data-view="start">
+    <div>
+      <h1>5,838 lights. Each one is a customer.</h1>
+      <p>They all bought from the same online gift shop. Scroll, and K-Means will find the four groups hiding in here.</p>
+      <a class="go" href="#sorting">Watch K-Means sort them</a>
+    </div>
+  </section>
+
+  <section id="customers" data-view="axes">
+    <div>
+      <h2>Three facts place every light</h2>
+      <ul class="facts">
+        <li><b>Right</b> Bought more recently</li>
+        <li><b>Up</b> Spent more money</li>
+        <li><b>Toward you</b> Ordered more often</li>
+      </ul>
+      <p>Customers who shop alike end up floating close together.</p>
+    </div>
+  </section>
+
+  <section id="sorting" data-view="sort" class="tall">
+    <div>
+      <h2 id="round-title">Four centers drop in</h2>
+      <p id="round-text"></p>
+      <p class="quiet">Scroll to run each round yourself, or scroll back to rewind.</p>
+    </div>
+  </section>
+
+  <div id="groups"></div>
+
+  <section id="money" data-view="money">
+    <div>
+      <h2 id="money-title"></h2>
+      <p>Now each light is as big as the money that customer spent. Champions are only <span id="champ-share"></span> of the customers, yet they fill most of the sea.</p>
+    </div>
+  </section>
+
+  <section id="try" data-view="try">
+    <div>
+      <h2>Which group would a new customer join?</h2>
+      <form>
+        <label>Days since last order <input name="recency" type="number" min="0" max="5000" step="1" value="30" required></label>
+        <label>Number of orders <input name="frequency" type="number" min="1" max="10000" step="1" value="5" required></label>
+        <label>Total spent, in pounds <input name="monetary" type="number" min="0.01" max="100000000" step="any" value="1500" required></label>
+        <button>Find their group</button>
+      </form>
+      <p id="answer" role="status"></p>
+    </div>
+  </section>
+
+  <div id="models"></div>
+</main>
+<p id="error" role="alert" hidden></p>
+<script type="module" src="/static/app.js"></script>
+</body>
+</html>
