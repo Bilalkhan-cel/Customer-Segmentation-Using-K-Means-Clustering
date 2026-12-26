@@ -1,0 +1,21 @@
+# Every push to main updates the live site (GitHub Pages serves the gh-pages branch).
+name: Publish site
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+concurrency: publish
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: git push --force origin HEAD:gh-pages
+      # Pushes made by a workflow may not start a Pages build, so ask for one.
+      - run: gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
+        env:
+          GH_TOKEN: ${{ github.token }}
