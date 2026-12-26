@@ -2,6 +2,10 @@
 
 Groups 5,838 real customers of a UK online gift shop into four segments with K-Means, and presents the result in an animated Flask app.
 
+**Live:** https://bilalkhan-cel.github.io/Customer-Segmentation-Using-K-Means-Clustering/
+
+The live site is the same page on GitHub Pages. It needs no server: the browser reads `model/results.json` and does the prediction itself.
+
 ## Run it
 
 ```
@@ -58,9 +62,9 @@ Every version uses K-Means with k = 4 and changes one thing.
 | `features.py` | Cleaning, the three features, preprocessing |
 | `train.py` | Trains and compares the models, saves the results |
 | `app.py` | Flask app and API |
-| `templates/index.html`, `static/app.css` | The page |
+| `index.html`, `static/app.css` | The page |
 | `static/app.js` | The 3D lights, smooth motion, arrow keys and the form |
-| `static/engine.js` | Loads the results and replays the K-Means rounds |
+| `static/engine.js` | Loads the results, replays the K-Means rounds and places a new customer |
 
 ## Presenting
 

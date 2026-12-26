@@ -3,7 +3,7 @@ from pathlib import Path
 
 import joblib
 import pandas as pd
-from flask import Flask, Response, jsonify, render_template, request
+from flask import Flask, Response, jsonify, request, send_file
 
 from features import RFM
 
@@ -16,10 +16,10 @@ app = Flask(__name__)
 
 @app.get("/")
 def home():
-    return render_template("index.html")
+    return send_file(HERE / "index.html")
 
 
-@app.get("/api/results")
+@app.get("/model/results.json")
 def results():
     return Response(RESULTS, mimetype="application/json")
 

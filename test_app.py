@@ -28,7 +28,7 @@ class TestFeatures(unittest.TestCase):
 class TestApi(unittest.TestCase):
     def setUp(self):
         self.client = app.test_client()
-        self.results = json.loads(self.client.get("/api/results").data)
+        self.results = json.loads(self.client.get("/model/results.json").data)
 
     def test_every_segment_median_lands_in_its_own_segment(self):
         for s in self.results["segments"]:

@@ -36,7 +36,7 @@ function random(seed) {
 }
 
 export async function load() {
-  const res = await fetch("/api/results");
+  const res = await fetch("model/results.json");
   if (!res.ok) throw new Error("Results did not load");
   const r = await res.json();
   const rnd = random(11);
@@ -72,8 +72,15 @@ export async function load() {
     round.moved = n === 0 ? people.length : round.group.reduce((s, g, i) => s + (g !== rounds[n - 1].group[i]), 0);
   });
 
+  // Same steps as Preprocessor and KMeans in Python: cap -> log -> scale -> nearest center.
+  const predict = (customer) => {
+    const point = ["recency", "frequency", "monetary"].map((axis) => place(axis, cap(axis, Number(customer[axis]))));
+    const distances = r.segments.map((s) => Math.hypot(...s.center.map((c, n) => c - point[n])));
+    return { segment: distances.indexOf(Math.min(...distances)), point };
+  };
+
   return {
-    ...r, people, rounds, place,
+    ...r, people, rounds, place, predict,
     segments: r.segments.map((s) => ({ ...s, ...STORY[s.key] })),
     versions: r.versions.map((v, i) => ({ ...v, why: WHY[i], group: Uint8Array.from(r.version_groups[i], Number) })),
     baseline: r.versions[0].always_no_accuracy,

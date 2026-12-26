@@ -1,4 +1,4 @@
-import { load, fitCanvas, fmt, reducedMotion, cssColors, clamp, easeInOut, showLoadError } from "/static/engine.js";
+import { load, fitCanvas, fmt, reducedMotion, cssColors, clamp, easeInOut, showLoadError } from "./engine.js";
 
 const $ = (s) => document.querySelector(s);
 const $$ = (s) => [...document.querySelectorAll(s)];
@@ -270,25 +270,15 @@ function visit(hash, instant) {
 }
 
 // ---------- Try a customer ----------
-$("#try form").addEventListener("submit", async (e) => {
+$("#try form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const form = e.target, answer = $("#answer"), button = form.querySelector("button");
-  button.disabled = true;
-  try {
-    const res = await fetch("/api/predict", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(Object.fromEntries(new FormData(form))) });
-    const reply = await res.json();
-    if (!res.ok) throw new Error(reply.error);
-    const j = segments.findIndex((s) => s.key === reply.segment), s = segments[j];
-    found = { segment: j, spot: toSpace(reply.point) };
-    answer.innerHTML = `<b><i style="background:${colors[j]}"></i>${s.name}</b> ${s.act}`;
-    // The new light dives in from the front.
-    if (!cam.marker || cam.marker < 0.3) ["mx", "my", "mz"].forEach((k, n) => { springs[k] = { x: [0.5, -2.6, 4][n], v: 0 }; });
-    seen = -1;
-    go(middle(sections.find((x) => x.view === "try"))); // keep the form and the answer in view
-  } catch (error) {
-    answer.textContent = error instanceof TypeError ? "No answer from the server. Check that app.py is running, then try again." : error.message;
-  }
-  button.disabled = false;
+  const { segment: j, point } = data.predict(Object.fromEntries(new FormData(e.target))), s = segments[j];
+  found = { segment: j, spot: toSpace(point) };
+  $("#answer").innerHTML = `<b><i style="background:${colors[j]}"></i>${s.name}</b> ${s.act}`;
+  // The new light dives in from the front.
+  if (!cam.marker || cam.marker < 0.3) ["mx", "my", "mz"].forEach((k, n) => { springs[k] = { x: [0.5, -2.6, 4][n], v: 0 }; });
+  seen = -1;
+  go(middle(sections.find((x) => x.view === "try"))); // keep the form and the answer in view
 });
 
 // ---------- Drawing ----------
